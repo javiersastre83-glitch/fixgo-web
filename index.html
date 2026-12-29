@@ -352,6 +352,19 @@ document.addEventListener("DOMContentLoaded",function(){
   document.querySelectorAll('a[href="/proximamente.html"]').forEach(function(a){ a.href=play; });
 });
 </script>
+<!-- Vercel Web Analytics: cuenta las visitas. Antes de enviar la dirección saca los códigos (de acceso, invitación, obra) y deja solo los utm_. -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.va('beforeSend', function (event) {
+    var url = new URL(event.url);
+    Array.from(url.searchParams.keys()).forEach(function (k) {
+      if (k.indexOf('utm_') !== 0) url.searchParams.delete(k);
+    });
+    url.hash = '';
+    return Object.assign({}, event, { url: url.toString() });
+  });
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
